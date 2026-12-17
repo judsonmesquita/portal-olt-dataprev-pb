@@ -1,0 +1,45 @@
+﻿---
+import { getCollection } from 'astro:content';
+import GovLayout from '../layouts/GovLayout.astro';
+const docs = (await getCollection('documentos')).map((d) => d.data);
+const years = [...new Set(docs.map((d) => d.year))].sort().reverse();
+const types = ['Atas de Reunião com a Empresa', 'Atas Internas', 'Resultados de Assembleias', 'ACT Vigente', 'Normativos'];
+---
+<GovLayout title="Transparência e Acervo">
+  <div class="mx-auto max-w-7xl px-4 py-10">
+    <h1 class="text-3xl font-extrabold text-gov-blue-dark">Transparência e Acervo Documental</h1>
+    <p class="mt-2 text-gray-700">Pesquise por palavra-chave, filtre por tipo ou ano e baixe diretamente os PDFs oficiais.</p>
+    <div class="mt-6 grid gap-4 rounded-xl border border-gray-200 bg-gov-gray-light p-4 md:grid-cols-3">
+      <div><label for="doc-search" class="block text-xs font-bold text-gray-700">Buscar por palavra-chave</label><input id="doc-search" type="search" placeholder="Ex: teletrabalho, abono, ACT..." class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" /></div>
+      <div><label for="doc-type" class="block text-xs font-bold text-gray-700">Tipo de Documento</label><select id="doc-type" class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"><option value="">Todos os tipos</option>{types.map((t) => <option value={t}>{t}</option>)}</select></div>
+      <div><label for="doc-year" class="block text-xs font-bold text-gray-700">Ano</label><select id="doc-year" class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"><option value="">Todos os anos</option>{years.map((y) => <option value={y}>{y}</option>)}</select></div>
+    </div>
+    <div id="doc-list" class="mt-8 space-y-4">
+      {docs.map((doc) => (
+        <div class="doc-item flex flex-col justify-between gap-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center" data-title={doc.title.toLowerCase()} data-keywords={doc.keywords.toLowerCase()} data-type={doc.type} data-year={doc.year}>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs"><span class="rounded bg-gov-blue-light px-2.5 py-0.5 font-bold text-gov-blue">{doc.type}</span><span class="font-semibold text-gray-500">Ano: {doc.year} • Data: {doc.date}</span></div>
+            <h2 class="mt-1.5 text-lg font-bold text-gov-blue-dark">{doc.title}</h2>
+            <p class="mt-1 text-xs text-gray-600"><strong>Temas:</strong> {doc.keywords}</p>
+          </div>
+          <a href={doc.pdf_file} target="_blank" rel="noopener noreferrer" class="br-button-primary shrink-0">📄 Baixar PDF</a>
+        </div>
+      ))}
+    </div>
+    <p id="doc-empty" class="mt-8 hidden text-center text-sm text-gray-500">Nenhum documento encontrado.</p>
+  </div>
+  <script is:inline>
+    const searchInput = document.getElementById('doc-search'), typeSelect = document.getElementById('doc-type'), yearSelect = document.getElementById('doc-year'), items = document.querySelectorAll('.doc-item'), emptyMsg = document.getElementById('doc-empty');
+    function filterDocs() {
+      const q = searchInput.value.toLowerCase().trim(), t = typeSelect.value, y = yearSelect.value;
+      let visible = 0;
+      items.forEach((el) => {
+        const show = (!q || el.dataset.title.includes(q) || el.dataset.keywords.includes(q)) && (!t || el.dataset.type === t) && (!y || el.dataset.year === y);
+        el.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      emptyMsg.classList.toggle('hidden', visible > 0);
+    }
+    searchInput?.addEventListener('input', filterDocs); typeSelect?.addEventListener('change', filterDocs); yearSelect?.addEventListener('change', filterDocs);
+  </script>
+</GovLayout>

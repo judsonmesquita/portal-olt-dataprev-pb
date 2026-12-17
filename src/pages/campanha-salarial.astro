@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import GovLayout from '../layouts/GovLayout.astro';
+
+const items = (await getCollection('campanha')).map((c) => c.data);
+const badgeStyle: Record<string, string> = {
+  'Conquistado': 'bg-green-100 text-gov-green',
+  'Avanço Parcial': 'bg-blue-100 text-gov-blue',
+  'Em Negociação': 'bg-yellow-100 text-yellow-900',
+  'Recusado pela Empresa': 'bg-red-100 text-red-800',
+};
+---
+<GovLayout title="Campanha Salarial e Negociações">
+  <div class="mx-auto max-w-7xl px-4 py-10">
+    <h1 class="text-3xl font-extrabold text-gov-blue-dark">Campanha Salarial e Mesas de Negociação</h1>
+    <p class="mt-2 text-gray-700">Acompanhe item a item o andamento das reivindicações da categoria frente às propostas da empresa.</p>
+
+    <div class="mt-8 overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-gov-blue-dark text-xs uppercase text-white">
+          <tr>
+            <th class="px-4 py-3">Eixo</th>
+            <th class="px-4 py-3">Reivindicação da Categoria</th>
+            <th class="px-4 py-3">Posição / Resposta da Empresa</th>
+            <th class="px-4 py-3">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          {items.map((item) => (
+            <tr class="hover:bg-gray-50">
+              <td class="px-4 py-4 font-bold text-gov-blue">{item.axis}</td>
+              <td class="px-4 py-4 text-gray-800">{item.claim}</td>
+              <td class="px-4 py-4 text-gray-700">{item.company_response}</td>
+              <td class="px-4 py-4">
+                <span class={`inline-block rounded-full px-3 py-1 text-xs font-bold ${badgeStyle[item.status] || 'bg-gray-100'}`}>
+                  {item.status}
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</GovLayout>

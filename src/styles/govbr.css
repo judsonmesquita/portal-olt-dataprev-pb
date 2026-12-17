@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root { --font-scale: 1; }
+html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
+body { font-family: 'Inter', system-ui, sans-serif; color: #333333; background-color: #ffffff; }
+
+html.high-contrast body, html.high-contrast header, html.high-contrast footer,
+html.high-contrast main, html.high-contrast section, html.high-contrast article, html.high-contrast div {
+  background-color: #000000 !important; color: #ffffff !important; border-color: #ffff00 !important;
+}
+html.high-contrast a, html.high-contrast button { color: #ffff00 !important; border-color: #ffff00 !important; }
+
+.br-button-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-gov-blue px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-gov-blue-dark focus:outline-none focus:ring-2 focus:ring-gov-yellow;
+}
+.br-button-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-gov-blue bg-white px-6 py-2 text-sm font-semibold text-gov-blue transition hover:bg-gov-blue-light focus:outline-none focus:ring-2 focus:ring-gov-yellow;
+}

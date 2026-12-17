@@ -1,0 +1,66 @@
+---
+const mainLinks = [
+  { label: 'Início', href: '/' },
+  { label: 'Quem Somos', href: '/quem-somos' },
+  { label: 'Campanha Salarial', href: '/campanha-salarial' },
+  { label: 'Transparência', href: '/transparencia' },
+  { label: 'Notícias', href: '/noticias' },
+  { label: 'Galeria', href: '/galeria' },
+  { label: 'Participação', href: '/participacao' },
+  { label: 'Ouvidoria', href: '/ouvidoria' },
+  { label: 'Jurídico', href: '/juridico' },
+  { label: 'Memorial', href: '/memorial' },
+];
+
+const moreLinks = [
+  { label: 'Teletrabalho e Desconexão', href: '/teletrabalho' },
+  { label: 'Saúde e CIPA', href: '/saude-beneficios' },
+  { label: 'Convênios PB', href: '/convenios' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+<header class="border-b border-gray-200 bg-white shadow-sm">
+  <div class="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 py-4 md:flex-row md:items-center">
+    <a href="/" class="flex items-center gap-3">
+      <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-gov-blue font-extrabold text-white">OLT</div>
+      <div>
+        <span class="block text-xs font-semibold uppercase tracking-wider text-gov-blue">Representação dos Empregados • SINDPD-PB</span>
+        <span class="text-xl font-extrabold text-gov-blue-dark">OLT DATAPREV / PB</span>
+      </div>
+    </a>
+    <div class="flex items-center gap-3">
+      <a href="/ouvidoria#confidencial" class="rounded-full bg-gov-green px-4 py-2 text-xs font-bold text-white transition hover:opacity-90">Canal Confidencial</a>
+      <button id="mobile-menu-btn" type="button" class="rounded-md border border-gray-300 p-2 text-gov-blue md:hidden">☰ Menu</button>
+    </div>
+  </div>
+  <nav id="main-nav" aria-label="Menu Principal" class="hidden border-t border-gray-100 bg-gov-blue-dark text-white md:block">
+    <ul class="mx-auto flex max-w-7xl flex-col md:flex-row md:items-center">
+      {mainLinks.map((item) => {
+        const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
+        return (
+          <li>
+            <a href={item.href} class:list={['block px-3 py-3 text-sm font-medium transition hover:bg-gov-blue', isActive ? 'border-b-4 border-gov-yellow bg-gov-blue font-bold' : '']}>
+              {item.label}
+            </a>
+          </li>
+        );
+      })}
+      <li class="group relative">
+        <button type="button" class="flex w-full items-center justify-between gap-1 px-3 py-3 text-sm font-medium transition hover:bg-gov-blue md:w-auto">
+          <span>Guias ▾</span>
+        </button>
+        <ul class="bg-[#0B2958] md:absolute md:right-0 md:top-full md:z-30 md:hidden md:w-60 md:rounded-b-lg md:shadow-lg md:group-hover:block md:group-focus-within:block">
+          {moreLinks.map((sub) => (
+            <li>
+              <a href={sub.href} class="block border-t border-blue-900/50 px-4 py-2.5 text-sm hover:bg-gov-blue">
+                {sub.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</header>
+<script is:inline>document.getElementById('mobile-menu-btn')?.addEventListener('click', () => document.getElementById('main-nav')?.classList.toggle('hidden'));</script>

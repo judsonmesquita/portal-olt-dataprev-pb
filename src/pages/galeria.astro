@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import GovLayout from '../layouts/GovLayout.astro';
+
+const albuns = (await getCollection('galeria'))
+  .sort((a, b) => b.data.sort_date.localeCompare(a.data.sort_date));
+
+function extrairYoutubeId(url?: string): string | null {
+  if (!url) return null;
+  const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return match ? match[1] : null;
+}
+---
+<GovLayout title="Galeria de Fotos e Vídeos">
+  <div class="mx-auto max-w-7xl px-4 py-10">
+    <h1 class="text-3xl font-extrabold text-gov-blue-dark">Galeria de Fotos e Vídeos</h1>
+    <p class="mt-2 text-gray-700">Registros de assembleias, reuniões e informes em vídeo hospedados no YouTube.</p>
+
+    <div class="mt-8 space-y-10">
+      {albuns.map((album) => (
+        <section class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-xl font-extrabold text-gov-blue-dark">{album.data.title}</h2>
+            <span class="rounded bg-gov-blue-light px-3 py-1 text-xs font-bold text-gov-blue">
+              {album.data.category} • {album.data.date}
+            </span>
+          </div>
+          <p class="mt-2 text-sm text-gray-700">{album.data.description}</p>
+
+          <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {album.data.photos.map((item) => {
+              const ytId = extrairYoutubeId(item.youtube_url);
+              return (
+                <figure class="overflow-hidden rounded-lg border border-gray-100 bg-gray-50">
+                  <div class="aspect-video w-full bg-black/5">
+                    {ytId ? (
+                      <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${ytId}`}
+                        title={item.caption || album.data.title}
+                        class="h-full w-full"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                      ></iframe>
+                    ) : item.image ? (
+                      <img src={item.image} alt={item.caption || album.data.title} class="h-full w-full object-cover" loading="lazy" />
+                    ) : (
+                      <div class="flex h-full items-center justify-center text-xs text-gray-500">Link de mídia indisponível</div>
+                    )}
+                  </div>
+                  {item.caption && (
+                    <figcaption class="p-3 text-xs text-gray-700">{item.caption}</figcaption>
+                  )}
+                </figure>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</GovLayout>

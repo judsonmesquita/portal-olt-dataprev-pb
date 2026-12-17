@@ -1,0 +1,219 @@
+---
+import { getCollection } from 'astro:content';
+import GovLayout from '../layouts/GovLayout.astro';
+
+const noticias = (await getCollection('noticias'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const slides = noticias.slice(0, 4);
+const destaqueNoticias = noticias.slice(0, 3);
+
+const agenda = (await getCollection('agenda'))
+  .sort((a, b) => a.data.sort_date.localeCompare(b.data.sort_date))
+  .slice(0, 3);
+
+const albuns = (await getCollection('galeria'))
+  .sort((a, b) => b.data.sort_date.localeCompare(a.data.sort_date))
+  .slice(0, 4);
+
+function extrairYoutubeId(url?: string): string | null {
+  if (!url) return null;
+  const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return match ? match[1] : null;
+}
+---
+<GovLayout title="Início">
+  <!-- Banner Rotativo de Notícias -->
+  <section aria-label="Destaques e Notícias em Rotação" class="relative overflow-hidden bg-gov-blue-dark text-white">
+    <div id="hero-carousel" class="relative mx-auto max-w-7xl">
+      {slides.length > 0 ? slides.map((item, idx) => (
+        <div class:list={['hero-slide transition-opacity duration-300', idx === 0 ? 'block' : 'hidden']} data-slide={idx}>
+          <div class="grid min-h-[340px] items-center gap-6 px-4 py-10 md:grid-cols-12 md:py-12">
+            <div class="space-y-4 md:col-span-7">
+              <span class="inline-block rounded bg-gov-yellow px-3 py-1 text-xs font-extrabold uppercase text-gov-blue-dark">
+                {item.data.category} • {item.data.date.toLocaleDateString('pt-BR')}
+              </span>
+              <h1 class="text-2xl font-extrabold leading-tight sm:text-4xl">{item.data.title}</h1>
+              <p class="max-w-2xl text-sm leading-relaxed text-blue-100 sm:text-base">{item.data.summary}</p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <a href={`/noticias/${item.slug}`} class="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-gov-blue-dark transition hover:bg-gov-yellow">
+                  Ler Matéria Completa →
+                </a>
+                <a href="/campanha-salarial" class="rounded-full border border-white/50 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10">
+                  Campanha Salarial
+                </a>
+              </div>
+            </div>
+            <div class="md:col-span-5">
+              {item.data.cover ? (
+                <img src={item.data.cover} alt={item.data.title} class="h-60 w-full rounded-xl border border-white/20 object-cover shadow-lg sm:h-72" />
+              ) : (
+                <div class="flex h-60 w-full flex-col justify-between rounded-xl border border-white/15 bg-gov-blue p-6 shadow-lg sm:h-72">
+                  <span class="text-xs font-bold uppercase tracking-wider text-gov-yellow">OLT DATAPREV / PB • SINDPD-PB</span>
+                  <p class="text-lg font-bold leading-snug text-white">{item.data.title}</p>
+                  <span class="text-xs text-blue-100">Acompanhe os informes oficiais da representação</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )) : (
+        <div class="mx-auto max-w-7xl px-4 py-12">
+          <h1 class="text-3xl font-extrabold">OLT DATAPREV / PB</h1>
+          <p class="mt-2 text-blue-100">Representação dos empregados da unidade Paraíba junto ao SINDPD-PB.</p>
+        </div>
+      )}
+
+      {slides.length > 1 && (
+        <>
+          <button id="prev-slide" type="button" aria-label="Notícia anterior" class="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/50 px-3 py-2 text-lg font-bold text-white hover:bg-black/75">
+            ‹
+          </button>
+          <button id="next-slide" type="button" aria-label="Próxima notícia" class="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/50 px-3 py-2 text-lg font-bold text-white hover:bg-black/75">
+            ›
+          </button>
+          <div class="flex justify-center gap-2 pb-5">
+            {slides.map((_, idx) => (
+              <button type="button" aria-label={`Ir para destaque ${idx + 1}`} data-dot={idx} class:list={['hero-dot h-2.5 w-2.5 rounded-full transition', idx === 0 ? 'w-6 bg-gov-yellow' : 'bg-white/40']}></button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-7xl px-4 py-10">
+    <!-- Atalhos Rápidos -->
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <a href="/campanha-salarial" class="rounded-xl border-b-4 border-gov-blue bg-white p-5 shadow-sm transition hover:-translate-y-0.5">
+        <span class="text-xs font-bold uppercase text-gov-blue">Negociação Coletiva</span>
+        <h2 class="mt-1 text-base font-extrabold text-gov-blue-dark">Campanha Salarial</h2>
+        <p class="mt-1 text-xs text-gray-600">Reivindicações, respostas e status da pauta</p>
+      </a>
+      <a href="/transparencia" class="rounded-xl border-b-4 border-gov-blue-dark bg-white p-5 shadow-sm transition hover:-translate-y-0.5">
+        <span class="text-xs font-bold uppercase text-gov-blue-dark">Documentos Oficiais</span>
+        <h2 class="mt-1 text-base font-extrabold text-gov-blue-dark">Atas e ACT</h2>
+        <p class="mt-1 text-xs text-gray-600">Acervo em PDF de reuniões, editais e acordos</p>
+      </a>
+      <a href="/ouvidoria#confidencial" class="rounded-xl border-b-4 border-gov-green bg-white p-5 shadow-sm transition hover:-translate-y-0.5">
+        <span class="text-xs font-bold uppercase text-gov-green">Sigilo Garantido</span>
+        <h2 class="mt-1 text-base font-extrabold text-gov-blue-dark">Canal Confidencial</h2>
+        <p class="mt-1 text-xs text-gray-600">Relato seguro de assédio, sobrecarga ou irregularidades</p>
+      </a>
+      <a href="/juridico" class="rounded-xl border-b-4 border-gov-yellow bg-white p-5 shadow-sm transition hover:-translate-y-0.5">
+        <span class="text-xs font-bold uppercase text-amber-700">Direitos e Dúvidas</span>
+        <h2 class="mt-1 text-base font-extrabold text-gov-blue-dark">Jurídico e FAQ</h2>
+        <p class="mt-1 text-xs text-gray-600">Orientações sobre ACT, teletrabalho e plantão</p>
+      </a>
+    </div>
+
+    <!-- Notícias & Agenda -->
+    <div class="mt-12 grid gap-8 lg:grid-cols-3">
+      <section class="lg:col-span-2">
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-extrabold text-gov-blue-dark">Últimas Notícias</h2>
+          <a href="/noticias" class="text-sm font-bold text-gov-blue hover:underline">Ver todas →</a>
+        </div>
+        <div class="mt-5 grid gap-4 sm:grid-cols-3">
+          {destaqueNoticias.map((n) => (
+            <article class="flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+              <div>
+                <span class="rounded bg-gov-blue-light px-2 py-0.5 text-xs font-bold text-gov-blue">{n.data.category}</span>
+                <p class="mt-2 text-xs text-gray-500">{n.data.date.toLocaleDateString('pt-BR')}</p>
+                <h3 class="mt-1 text-base font-bold leading-snug text-gov-blue-dark">
+                  <a href={`/noticias/${n.slug}`} class="hover:underline">{n.data.title}</a>
+                </h3>
+                <p class="mt-2 line-clamp-3 text-xs text-gray-600">{n.data.summary}</p>
+              </div>
+              <a href={`/noticias/${n.slug}`} class="mt-4 inline-block text-xs font-bold text-gov-blue hover:underline">Leia mais →</a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <aside class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-extrabold text-gov-blue-dark">Agenda da Base</h2>
+          <a href="/participacao" class="text-xs font-bold text-gov-blue hover:underline">Participar →</a>
+        </div>
+        <ul class="mt-4 divide-y divide-gray-100">
+          {agenda.map((ev) => (
+            <li class="py-3 first:pt-0 last:pb-0">
+              <span class="text-xs font-bold text-gov-blue">{ev.data.datetime_label}</span>
+              <h3 class="text-sm font-bold text-gov-blue-dark">{ev.data.title}</h3>
+              <p class="text-xs text-gray-600">{ev.data.location}</p>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+
+    <!-- Galeria de Fotos e Vídeos (YouTube) -->
+    <section class="mt-12">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-extrabold text-gov-blue-dark">Galeria de Fotos e Vídeos</h2>
+          <p class="text-sm text-gray-600">Registros de assembleias, atividades da base e vídeos reproduzidos direto pelo YouTube.</p>
+        </div>
+        <a href="/galeria" class="text-sm font-bold text-gov-blue hover:underline">Abrir galeria completa →</a>
+      </div>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {albuns.map((album) => {
+          const primeiroItem = album.data.photos[0];
+          const ytId = extrairYoutubeId(primeiroItem?.youtube_url);
+          const thumbSrc = primeiroItem?.image || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : '');
+          return (
+            <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+              <div class="relative aspect-video w-full bg-gray-100">
+                {ytId ? (
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${ytId}`}
+                    title={album.data.title}
+                    class="h-full w-full"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                  ></iframe>
+                ) : thumbSrc ? (
+                  <img src={thumbSrc} alt={album.data.title} class="h-full w-full object-cover" loading="lazy" />
+                ) : (
+                  <div class="flex h-full items-center justify-center text-xs text-gray-400">Sem mídia</div>
+                )}
+              </div>
+              <div class="p-4">
+                <span class="text-xs font-semibold text-gov-blue">{album.data.date} • {album.data.category}</span>
+                <h3 class="mt-1 text-sm font-bold text-gov-blue-dark">{album.data.title}</h3>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const slides = Array.from(document.querySelectorAll('.hero-slide'));
+      const dots = Array.from(document.querySelectorAll('.hero-dot'));
+      if (slides.length <= 1) return;
+      let current = 0;
+
+      const showSlide = (index) => {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('hidden', i !== current));
+        dots.forEach((d, i) => {
+          d.classList.toggle('bg-gov-yellow', i === current);
+          d.classList.toggle('w-6', i === current);
+          d.classList.toggle('bg-white/40', i !== current);
+          d.classList.toggle('w-2.5', i !== current);
+        });
+      };
+
+      document.getElementById('prev-slide')?.addEventListener('click', () => showSlide(current - 1));
+      document.getElementById('next-slide')?.addEventListener('click', () => showSlide(current + 1));
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => showSlide(Number(dot.dataset.dot || 0)));
+      });
+      setInterval(() => showSlide(current + 1), 6500);
+    })();
+  </script>
+</GovLayout>

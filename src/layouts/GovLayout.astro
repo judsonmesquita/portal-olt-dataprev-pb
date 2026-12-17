@@ -1,0 +1,33 @@
+﻿---
+import '../styles/govbr.css';
+import AccessibilityBar from '../components/AccessibilityBar.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { title: string; description?: string; image?: string; }
+const { title, description = 'Portal Oficial da Organização por Local de Trabalho (OLT) — DATAPREV Paraíba | Filiada ao SINDPD-PB.', image = '/favicon.svg' } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | OLT DATAPREV-PB</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={`${title} | OLT DATAPREV-PB`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:locale" content="pt_BR" />
+  </head>
+  <body class="flex min-h-screen flex-col antialiased">
+    <AccessibilityBar />
+    <Header />
+    <main id="main-content" tabindex="-1" class="flex-1"><slot /></main>
+    <Footer />
+  </body>
+</html>

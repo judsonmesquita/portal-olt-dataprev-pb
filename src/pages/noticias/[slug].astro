@@ -1,0 +1,251 @@
+
+---
+import { getCollection } from 'astro:content';
+import GovLayout from '../../layouts/GovLayout.astro';
+import WhatsAppShare from '../../components/WhatsAppShare.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('noticias');
+
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+const formattedDate = post.data.date.toLocaleDateString('pt-BR', {
+  day: '2-digit',
+  month: 'long',
+  year: 'numeric',
+});
+
+const pageUrl = `/noticias/${post.slug}`;
+---
+
+<GovLayout title={post.data.title}>
+  <main class="mx-auto max-w-4xl px-4 py-10">
+
+    <a
+      href="/noticias"
+      class="inline-flex items-center gap-2 text-sm font-semibold text-gov-blue hover:underline mb-8"
+    >
+      ← Voltar para Notícias e Boletins
+    </a>
+
+    <article class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+
+      {post.data.cover && (
+        <img
+          src={post.data.cover}
+          alt={post.data.title}
+          class="w-full max-h-[450px] object-cover"
+        />
+      )}
+
+      <div class="p-6 md:p-10">
+
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          <span class="rounded-full bg-gov-blue-light px-3 py-1 text-xs font-bold text-gov-blue">
+            {post.data.category}
+          </span>
+
+          <time
+            datetime={post.data.date.toISOString()}
+            class="text-sm text-gray-500"
+          >
+            {formattedDate}
+          </time>
+        </div>
+
+        <h1 class="text-3xl md:text-4xl font-extrabold text-gov-blue-dark leading-tight mb-5">
+          {post.data.title}
+        </h1>
+
+        <p class="text-lg text-gray-600 leading-relaxed border-b border-gray-200 pb-6 mb-8">
+          {post.data.summary}
+        </p>
+
+        <div class="news-content">
+          <Content />
+        </div>
+
+        {post.data.boletim_pdf && (
+          <div class="mt-10 border-t border-gray-200 pt-6">
+            <a
+              href={post.data.boletim_pdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-lg bg-gov-blue px-5 py-3 font-bold text-white hover:opacity-90"
+            >
+              Baixar boletim em PDF
+            </a>
+          </div>
+        )}
+
+        <div class="mt-8 border-t border-gray-200 pt-6">
+          <WhatsAppShare
+            title={post.data.title}
+            url={pageUrl}
+          />
+        </div>
+
+      </div>
+    </article>
+
+    <div class="mt-8">
+      <a
+        href="/noticias"
+        class="font-semibold text-gov-blue hover:underline"
+      >
+        ← Ver todas as notícias
+      </a>
+    </div>
+
+  </main>
+</GovLayout>
+
+
+<style>
+  /* Área principal da matéria */
+  .news-content {
+    color: #374151;
+    font-size: 1.075rem;
+    line-height: 1.9;
+    max-width: 100%;
+  }
+
+  /* Parágrafos */
+  .news-content :global(p) {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    line-height: 1.9;
+    text-align: justify;
+  }
+
+  /* Títulos internos */
+  .news-content :global(h2) {
+    color: #123b66;
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-top: 3rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid #e5edf5;
+  }
+
+  .news-content :global(h3) {
+    color: #18558b;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-top: 2rem;
+    margin-bottom: 0.85rem;
+  }
+
+  /* Listas */
+  .news-content :global(ul),
+  .news-content :global(ol) {
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+    padding-left: 2rem;
+  }
+
+  .news-content :global(ul) {
+    list-style-type: disc;
+  }
+
+  .news-content :global(ol) {
+    list-style-type: decimal;
+  }
+
+  .news-content :global(li) {
+    padding-left: 0.35rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.8;
+  }
+
+  .news-content :global(li::marker) {
+    color: #1762a3;
+  }
+
+  /* Imagens inseridas no texto */
+  .news-content :global(img) {
+    display: block;
+    width: 100%;
+    max-height: 520px;
+    object-fit: contain;
+    margin: 2rem auto;
+    border-radius: 12px;
+  }
+
+  /* Legendas */
+  .news-content :global(figcaption) {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin-top: -1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Links */
+  .news-content :global(a) {
+    color: #1762a3;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Citações e destaques */
+  .news-content :global(blockquote) {
+    margin: 2rem 0;
+    padding: 1.25rem 1.5rem;
+    border-left: 4px solid #1762a3;
+    background: #f1f6fb;
+    border-radius: 0 10px 10px 0;
+    color: #334155;
+  }
+
+  .news-content :global(blockquote p) {
+    margin-bottom: 0;
+  }
+
+  /* Separadores */
+  .news-content :global(hr) {
+    margin: 2.5rem 0;
+    border: 0;
+    border-top: 1px solid #dbe3ec;
+  }
+
+  /* Negrito */
+  .news-content :global(strong) {
+    color: #183b5b;
+    font-weight: 750;
+  }
+
+  /* Adaptação para celulares */
+  @media (max-width: 640px) {
+    .news-content {
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .news-content :global(p) {
+      text-align: left;
+      margin-bottom: 1.25rem;
+    }
+
+    .news-content :global(h2) {
+      font-size: 1.4rem;
+      margin-top: 2rem;
+    }
+
+    .news-content :global(h3) {
+      font-size: 1.2rem;
+    }
+  }
+</style>
+
