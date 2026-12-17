@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: SEU_USUARIO/portal-olt-dataprev-pb
+  repo: judsonmesquita/portal-olt-dataprev-pb
   branch: main
 
 locale: 'pt'
