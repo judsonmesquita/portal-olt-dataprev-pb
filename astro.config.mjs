@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
-  site: 'https://oltdataprevpb.org.br',
+  site: 'https://www.oltdataprevpb.com.br',
   integrations: [tailwind()],
   output: 'static',
 });
