@@ -1,0 +1,175 @@
+backend:
+  name: github
+  repo: judsonmesquita/portal-olt-dataprev-pb
+  branch: main
+
+locale: 'pt'
+media_folder: 'public/uploads'
+public_folder: '/uploads'
+
+collections:
+  - name: 'geral'
+    label: 'Configurações e Alerta Urgente'
+    files:
+      - name: 'settings'
+        label: 'Banner de Alerta e Links Rápidos'
+        file: 'src/content/geral/settings.json'
+        fields:
+          - { label: 'Ativar Banner de Alerta Urgente no Topo?', name: 'alerta_ativo', widget: 'boolean', default: true }
+          - { label: 'Título do Alerta', name: 'alerta_titulo', widget: 'string' }
+          - { label: 'Mensagem Curta do Alerta', name: 'alerta_texto', widget: 'string' }
+          - { label: 'Link do Alerta (opcional)', name: 'alerta_link', widget: 'string', required: false }
+          - { label: 'Link da Enquete Ativa (Google Forms / Tally)', name: 'enquete_url', widget: 'string' }
+          - { label: 'Título da Enquete Ativa', name: 'enquete_titulo', widget: 'string' }
+
+  - name: 'noticias'
+    label: 'Notícias e Boletins'
+    folder: 'src/content/noticias'
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    fields:
+      - { label: 'Título', name: 'title', widget: 'string' }
+      - { label: 'Resumo (aparece no WhatsApp)', name: 'summary', widget: 'text' }
+      - { label: 'Data de Publicação', name: 'date', widget: 'datetime' }
+      - label: 'Categoria'
+        name: 'category'
+        widget: 'select'
+        options: ['Campanha Salarial', 'Saúde e CIPA', 'Carreira', 'Benefícios', 'Jurídico', 'Mobilização']
+      - { label: 'Imagem de Capa', name: 'cover', widget: 'image', required: false }
+      - { label: 'Boletim em PDF para Mural/WhatsApp (Opcional)', name: 'boletim_pdf', widget: 'file', required: false }
+      - { label: 'Conteúdo da Matéria', name: 'body', widget: 'markdown' }
+
+  - name: 'documentos'
+    label: 'Transparência (Atas, ACT e Assembleias)'
+    folder: 'src/content/documentos'
+    create: true
+    extension: 'json'
+    format: 'json'
+    slug: '{{year}}-{{slug}}'
+    fields:
+      - { label: 'Título do Documento', name: 'title', widget: 'string' }
+      - { label: 'Ano', name: 'year', widget: 'string', default: '2026' }
+      - label: 'Tipo de Documento'
+        name: 'type'
+        widget: 'select'
+        options:
+          - 'Atas de Reunião com a Empresa'
+          - 'Atas Internas'
+          - 'Resultados de Assembleias'
+          - 'ACT Vigente'
+          - 'Normativos'
+      - { label: 'Data do Documento', name: 'date', widget: 'string' }
+      - { label: 'Palavras-chave / Ementa', name: 'keywords', widget: 'string' }
+      - { label: 'Arquivo PDF', name: 'pdf_file', widget: 'file' }
+
+  - name: 'agenda'
+    label: 'Agenda da OLT'
+    folder: 'src/content/agenda'
+    create: true
+    extension: 'json'
+    format: 'json'
+    slug: '{{slug}}'
+    fields:
+      - { label: 'Título do Evento', name: 'title', widget: 'string' }
+      - { label: 'Data e Hora (Ex: 15/12/2026 às 14h)', name: 'datetime_label', widget: 'string' }
+      - { label: 'Ordem Cronológica (AAAA-MM-DD)', name: 'sort_date', widget: 'string' }
+      - { label: 'Local / Link', name: 'location', widget: 'string' }
+      - { label: 'Descrição Breve', name: 'description', widget: 'text' }
+
+  - name: 'membros'
+    label: 'Membros da Gestão OLT'
+    folder: 'src/content/membros'
+    create: true
+    extension: 'json'
+    format: 'json'
+    slug: '{{slug}}'
+    fields:
+      - { label: 'Nome Completo', name: 'name', widget: 'string' }
+      - { label: 'Função na OLT', name: 'role', widget: 'string' }
+      - { label: 'Lotação / Setor na DATAPREV-PB', name: 'sector', widget: 'string' }
+      - { label: 'Foto', name: 'photo', widget: 'image', required: false }
+      - { label: 'E-mail ou Contato', name: 'contact', widget: 'string' }
+
+  - name: 'galeria'
+    label: 'Galeria de Fotos (Eventos)'
+    folder: 'src/content/galeria'
+    create: true
+    extension: 'json'
+    format: 'json'
+    slug: '{{sort_date}}-{{slug}}'
+    fields:
+      - { label: 'Nome do Evento', name: 'title', widget: 'string' }
+      - { label: 'Data do Evento (Ex: 10/12/2026)', name: 'date', widget: 'string' }
+      - { label: 'Data para Ordenação (AAAA-MM-DD)', name: 'sort_date', widget: 'string' }
+      - label: 'Categoria do Evento'
+        name: 'category'
+        widget: 'select'
+        options: ['Assembleias', 'Mobilizações e Protestos', 'Saúde e CIPA', 'Confraternização e Socialização', 'Reuniões']
+      - { label: 'Descrição do Evento', name: 'description', widget: 'text' }
+      - label: 'Fotos do Evento'
+        name: 'photos'
+        widget: 'list'
+        fields:
+          - { label: 'Foto', name: 'image', widget: 'image' }
+          - { label: 'Legenda (Opcional)', name: 'caption', widget: 'string', required: false }
+
+  - name: 'campanha'
+    label: 'Campanha Salarial (Pauta x Resposta)'
+    folder: 'src/content/campanha'
+    create: true
+    extension: 'json'
+    format: 'json'
+    slug: '{{slug}}'
+    fields:
+      - { label: 'Eixo (Ex: Salário, Benefícios, Teletrabalho, Carreira)', name: 'axis', widget: 'string' }
+      - { label: 'Reivindicação da Categoria', name: 'claim', widget: 'text' }
+      - { label: 'Resposta Atual da Empresa', name: 'company_response', widget: 'text' }
+      - label: 'Status'
+        name: 'status'
+        widget: 'select'
+        options: ['Em Negociação', 'Avanço Parcial', 'Conquistado', 'Recusado pela Empresa']
+
+  - name: 'faq'
+    label: 'Jurídico e Dúvidas Frequentes (FAQ)'
+    folder: 'src/content/faq'
+    create: true
+    extension: 'json'
+    format: 'json'
+    slug: '{{slug}}'
+    fields:
+      - { label: 'Pergunta', name: 'question', widget: 'string' }
+      - { label: 'Resposta Orientativa', name: 'answer', widget: 'text' }
+      - { label: 'Tema (Ex: Férias, ACT, Jurídico, Teletrabalho)', name: 'topic', widget: 'string' }
+
+  - name: 'convenios'
+    label: 'Convênios e Parcerias (PB)'
+    folder: 'src/content/convenios'
+    create: true
+    extension: 'json'
+    format: 'json'
+    slug: '{{slug}}'
+    fields:
+      - { label: 'Nome do Parceiro / Empresa', name: 'name', widget: 'string' }
+      - label: 'Categoria'
+        name: 'category'
+        widget: 'select'
+        options: ['Saúde e Odontologia', 'Educação e Idiomas', 'Lazer e Esporte', 'Serviços e Comércio']
+      - { label: 'Desconto / Benefício Oferecido', name: 'benefit', widget: 'text' }
+      - { label: 'Como Utilizar / Contato', name: 'contact', widget: 'string' }
+
+  - name: 'memorial'
+    label: 'Memorial de Colegas'
+    folder: 'src/content/memorial'
+    create: true
+    extension: 'json'
+    format: 'json'
+    slug: '{{slug}}'
+    fields:
+      - { label: 'Nome do Colega', name: 'name', widget: 'string' }
+      - { label: 'Foto do Colega', name: 'photo', widget: 'image', required: false }
+      - { label: 'Setor / Lotação (opcional)', name: 'sector', widget: 'string', required: false }
+      - { label: 'Período / Ano de Lembrança (opcional)', name: 'period', widget: 'string', required: false }
+      - { label: 'Data de Nascimento (opcional)', name: 'birth_date', widget: 'string', required: false }
+      - { label: 'Data de Óbito (opcional)', name: 'death_date', widget: 'string', required: false }
+      - { label: 'Pequena Descrição / Homenagem', name: 'description', widget: 'text' }
+      - { label: 'Ordem de Exibição (opcional)', name: 'sort_order', widget: 'number', value_type: 'int', required: false }

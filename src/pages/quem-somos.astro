@@ -1,4 +1,4 @@
----
+﻿---
 import { getCollection } from 'astro:content';
 import GovLayout from '../layouts/GovLayout.astro';
 const members = await getCollection('membros');
@@ -16,8 +16,8 @@ const members = await getCollection('membros');
     <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {members.map((m) => (
         <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-          <div class="flex items-center gap-4">
-            {m.data.photo ? <img src={m.data.photo} alt={m.data.name} class="h-16 w-16 rounded-full object-cover" /> : <div class="flex h-16 w-16 items-center justify-center rounded-full bg-gov-blue text-xl font-bold text-white">{m.data.name.charAt(0)}</div>}
+          <div class="flex flex-col gap-4">
+            {m.data.photo ? <img src={m.data.photo} alt={m.data.name} class="h-16 w-16 rounded-lg w-full h-full object-cover object-top" /> : <div class="flex h-16 w-16 items-center justify-center rounded-full bg-gov-blue text-xl font-bold text-white">{m.data.name.charAt(0)}</div>}
             <div><h3 class="font-bold text-gov-blue-dark">{m.data.name}</h3><span class="inline-block rounded bg-gov-blue-light px-2 py-0.5 text-xs font-semibold text-gov-blue">{m.data.role}</span></div>
           </div>
           <p class="mt-4 text-xs text-gray-600"><strong>Lotação:</strong> {m.data.sector}</p>
@@ -45,3 +45,5 @@ const members = await getCollection('membros');
     </section>
   </div>
 </GovLayout>
+
+

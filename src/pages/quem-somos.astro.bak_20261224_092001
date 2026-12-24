@@ -1,0 +1,48 @@
+﻿---
+import { getCollection } from 'astro:content';
+import GovLayout from '../layouts/GovLayout.astro';
+const members = await getCollection('membros');
+---
+<GovLayout title="Quem Somos e Regimento">
+  <div class="mx-auto max-w-7xl px-4 py-10">
+    <h1 class="text-3xl font-extrabold text-gov-blue-dark">Quem Somos — OLT DATAPREV / PB</h1>
+    <p class="mt-4 max-w-4xl text-base leading-relaxed text-gray-700">A <strong>Organização por Local de Trabalho (OLT)</strong> é a instância legítima de representação direta dos empregados e empregadas da <strong>DATAPREV na Paraíba</strong>, prevista no Acordo Coletivo de Trabalho (ACT) e articulada organicamente com o <strong>SINDPD-PB</strong>.</p>
+    <div class="mt-6 grid gap-6 rounded-xl bg-gov-blue-light/40 p-6 md:grid-cols-2">
+      <div><h2 class="font-bold text-gov-blue-dark">Mandato Atual: 2026 – 2027</h2><p class="mt-2 text-sm text-gray-700">Eleita democraticamente pela base da unidade Paraíba para fiscalizar o cumprimento do ACT, mediar demandas locais junto à gestão, acolher trabalhadores e mobilizar a categoria.</p></div>
+      <div><h2 class="font-bold text-gov-blue-dark">Vínculo Sindical (SINDPD-PB)</h2><p class="mt-2 text-sm text-gray-700">Atuamos como ponte permanente entre a unidade DATAPREV-PB e a diretoria do SINDPD-PB, garantindo representatividade nas mesas nacionais.</p></div>
+    </div>
+
+    <h2 class="mt-12 text-2xl font-extrabold text-gov-blue-dark">Representantes Eleitos</h2>
+    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {members.map((m) => (
+        <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+          <div class="flex items-center gap-4">
+            {m.data.photo ? <img src={m.data.photo} alt={m.data.name} class="h-16 w-16 rounded-lg w-full h-full object-cover object-top" /> : <div class="flex h-16 w-16 items-center justify-center rounded-full bg-gov-blue text-xl font-bold text-white">{m.data.name.charAt(0)}</div>}
+            <div><h3 class="font-bold text-gov-blue-dark">{m.data.name}</h3><span class="inline-block rounded bg-gov-blue-light px-2 py-0.5 text-xs font-semibold text-gov-blue">{m.data.role}</span></div>
+          </div>
+          <p class="mt-4 text-xs text-gray-600"><strong>Lotação:</strong> {m.data.sector}</p>
+          <p class="mt-1 text-xs text-gray-600"><strong>Contato:</strong> {m.data.contact}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Base Legal, Regimento e Memória Eleitoral -->
+    <section id="regimento" class="mt-14 rounded-xl border border-gray-200 bg-gov-gray-light p-6">
+      <h2 class="text-2xl font-extrabold text-gov-blue-dark">Base Legal, Regimento e Memória Eleitoral</h2>
+      <div class="mt-4 grid gap-6 md:grid-cols-2">
+        <div>
+          <h3 class="font-bold text-gov-blue">Amparo Normativo e Estatutário</h3>
+          <p class="mt-2 text-sm text-gray-700">A atuação da OLT é respaldada pelo artigo 11 da Constituição Federal, pelas cláusulas de representação sindical do Acordo Coletivo de Trabalho (ACT) da DATAPREV e pelo Estatuto do SINDPD-PB.</p>
+          <a href="/transparencia" class="mt-3 inline-block text-sm font-bold text-gov-blue hover:underline">Consultar Regimento e Editais no Acervo →</a>
+        </div>
+        <div>
+          <h3 class="font-bold text-gov-blue">Histórico de Mandatos e Eleições</h3>
+          <ul class="mt-2 space-y-1.5 text-sm text-gray-700">
+            <li><strong>2026–2027 (Atual):</strong> Gestão eleita pela base da Unidade Paraíba com foco em transparência digital, defesa do teletrabalho e fortalecimento sindical.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</GovLayout>
+
