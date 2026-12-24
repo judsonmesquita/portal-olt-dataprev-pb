@@ -1,4 +1,4 @@
-backend:
+﻿backend:
   name: github
   repo: judsonmesquita/portal-olt-dataprev-pb
   branch: main
@@ -89,6 +89,7 @@ collections:
       - { label: 'Lotação / Setor na DATAPREV-PB', name: 'sector', widget: 'string' }
       - { label: 'Foto', name: 'photo', widget: 'image', required: false }
       - { label: 'E-mail ou Contato', name: 'contact', widget: 'string' }
+      - { label: 'Descrição', name: 'descricao', widget: 'text', required: false }
 
   - name: 'galeria'
     label: 'Galeria de Fotos (Eventos)'
@@ -173,3 +174,4 @@ collections:
       - { label: 'Data de Óbito (opcional)', name: 'death_date', widget: 'string', required: false }
       - { label: 'Pequena Descrição / Homenagem', name: 'description', widget: 'text' }
       - { label: 'Ordem de Exibição (opcional)', name: 'sort_order', widget: 'number', value_type: 'int', required: false }
+
