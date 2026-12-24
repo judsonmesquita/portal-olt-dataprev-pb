@@ -1,4 +1,4 @@
-import { defineCollection, z } from 'astro:content';
+﻿import { defineCollection, z } from 'astro:content';
 
 const noticias = defineCollection({
   type: 'content',
@@ -43,6 +43,7 @@ const membros = defineCollection({
     sector: z.string(),
     photo: z.string().optional(),
     contact: z.string(),
+    descricao: z.string().optional(),
   }),
 });
 
